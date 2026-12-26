@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/tanks-and-zombies-v2.html","destination":"/index.html"}]}
+{"redirects":[{"source":"/","destination":"/moved.html","permanent":false},{"source":"/index.html","destination":"/moved.html","permanent":false},{"source":"/tanks-and-zombies-v2.html","destination":"/moved.html","permanent":false}]}
