@@ -303,18 +303,6 @@ function insertHighScore(name, score, wave) {
   saveHighScores(scores);
   return scores.findIndex(s => s.score===score && s.name===name.toUpperCase().substring(0,3));
 }
-// BLUE PHONE EDIT: bring high scores along from the old address, once
-try {
-  if (location.hash.startsWith('#hs=')) {
-    const old = JSON.parse(decodeURIComponent(location.hash.slice(4))), all = loadHighScores();
-    (Array.isArray(old)?old:[]).slice(0,HS_SLOTS).forEach(r => {
-      const row = { name:String(r.name||'AAA').replace(/[^A-Z0-9 ]/g,'').slice(0,3)||'AAA', score:Math.floor(+r.score)||0, wave:Math.floor(+r.wave)||1, date:'' };
-      if (row.score>0 && !all.some(a=>a.score===row.score && a.name===row.name)) all.push(row);
-    });
-    all.sort((a,b)=>b.score-a.score); saveHighScores(all.slice(0,HS_SLOTS));
-    history.replaceState(null,'',location.pathname);
-  }
-} catch(e) {}
 let highScore = getHighScore();
 function getSkin() { return SKINS[activeSkinIndex]; }
 function getSkinForScore(score) {
